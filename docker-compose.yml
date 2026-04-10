@@ -1,0 +1,18 @@
+services:
+  school-a:
+    build: ./app
+    container_name: school_a_app
+    env_file: .env.school-a
+    ports:
+      - "8001:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  school-b:
+    build: ./app
+    container_name: school_b_app
+    env_file: .env.school-b
+    ports:
+      - "8002:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
